@@ -45,3 +45,9 @@ def get_module(module_id: int):
     if row is None:
         raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
+
+# Prueba temporal para forzar fallo del Quality Gate (Paso 1)
+@app.get("/eval-prueba")
+def eval_prueba(x: str):
+    resultado = eval(x)
+    return {"resultado": resultado}
