@@ -2,7 +2,8 @@ import sqlite3
 #Solo para comprobar que funciona el action
 from fastapi import FastAPI, HTTPException
 
-app = FastAPI(title="Aplicaciones Seguras UTP")
+app = FastAPI(title="Aplicaciones Seguras UTP",
+             description="Prueba de despliegue seguro en render")
 
 
 def build_catalog():
