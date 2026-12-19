@@ -5,6 +5,14 @@ from fastapi import FastAPI, HTTPException
 #prueba de cambios visibles en el titulo
 app = FastAPI(title="Aplicaciones Seguras UTP - Prueba de Despliegue Seguro en RENDER")
 
+import logging 
+ 
+logging.basicConfig(level=logging.INFO, 
+                    format="%(asctime)s %(levelname)s %(name)s %(message)s") 
+log = logging.getLogger("seguridad") 
+ 
+# Ejemplo: inicio de sesión fallido. Nunca la contraseña ni el token. 
+log.warning("login_fallido usuario=%r ruta=%s", usuario, request.path)
 
 def build_catalog():
     with sqlite3.connect(":memory:") as database:
