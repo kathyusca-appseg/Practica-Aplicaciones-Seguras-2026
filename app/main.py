@@ -1,4 +1,6 @@
 import sqlite3
+import logging 
+import os 
 #Solo para comprobar que funciona el action
 from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
@@ -6,8 +8,6 @@ from pydantic import BaseModel
 #prueba de cambios visibles en el titulo
 app = FastAPI(title="Aplicaciones Seguras UTP - Prueba de Despliegue Seguro en RENDER")
 
-import logging 
-import os 
 logging.basicConfig(level=logging.INFO, 
                     format="%(asctime)s %(levelname)s %(name)s %(message)s") 
 log = logging.getLogger("seguridad") 
@@ -65,7 +65,6 @@ def verificar(usuario: str, password: str) -> bool:
         and password == os.getenv("DEMO_PASS", "")
         and password != ""
     )
-
 
 @app.post("/login")
 def login(datos: LoginIn, request: Request):
