@@ -5,6 +5,12 @@ from fastapi import FastAPI, HTTPException
 #prueba de cambios visibles en el titulo
 app = FastAPI(title="Aplicaciones Seguras UTP - Prueba de Despliegue Seguro en RENDER")
 
+import logging 
+ 
+logging.basicConfig(level=logging.INFO, 
+                    format="%(asctime)s %(levelname)s %(name)s %(message)s") 
+log = logging.getLogger("seguridad") 
+ 
 
 def build_catalog():
     with sqlite3.connect(":memory:") as database:
@@ -46,3 +52,16 @@ def get_module(module_id: int):
     if row is None:
         raise HTTPException(status_code=404, detail="Módulo inexistente")
     return {"id": row[0], "nombre": row[1], "estado": "Disponible para consulta"}
+
+@app.get("/health") 
+def health(): 
+    return {"status": "ok"}          # sin versiones, rutas ni datos internos 
+ 
+@app.middleware("http")
+async def cabeceras_seguras(request, call_next):
+    resp = await call_next(request)
+    resp.headers["Content-Security-Policy"] = "default-src 'self'"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return resp
