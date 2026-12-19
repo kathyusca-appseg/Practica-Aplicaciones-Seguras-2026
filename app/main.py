@@ -1,6 +1,7 @@
 import sqlite3
 #Solo para comprobar que funciona el action
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 #prueba de cambios visibles en el titulo
 app = FastAPI(title="Aplicaciones Seguras UTP - Prueba de Despliegue Seguro en RENDER")
