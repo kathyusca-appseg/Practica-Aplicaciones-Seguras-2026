@@ -11,8 +11,6 @@ logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(name)s %(message)s") 
 log = logging.getLogger("seguridad") 
  
-# Ejemplo: inicio de sesión fallido. Nunca la contraseña ni el token. 
-log.warning("login_fallido usuario=%r ruta=%s", usuario, request.path)
 
 def build_catalog():
     with sqlite3.connect(":memory:") as database:
@@ -59,10 +57,11 @@ def get_module(module_id: int):
 def health(): 
     return {"status": "ok"}          # sin versiones, rutas ni datos internos 
  
-@app.after_request 
-def cabeceras_seguras(resp): 
-    resp.headers["Content-Security-Policy"] = "default-src 'self'" 
-    resp.headers["X-Content-Type-Options"] = "nosniff" 
-    resp.headers["X-Frame-Options"] = "DENY" 
-    resp.headers["Strict-Transport-Security"] = "max-age=31536000" 
-    return resp 
+@app.middleware("http")
+async def cabeceras_seguras(request, call_next):
+    resp = await call_next(request)
+    resp.headers["Content-Security-Policy"] = "default-src 'self'"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Strict-Transport-Security"] = "max-age=31536000"
+    return resp
